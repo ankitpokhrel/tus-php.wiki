@@ -1,69 +1,69 @@
 # Tus Server
 
 1. Add `ankitpokhrel/tus-php` as your dependency.
-```shell
-$ composer require ankitpokhrel/tus-php:dev-master
-```
+    ```shell
+    $ composer require ankitpokhrel/tus-php:dev-master
+    ```
 
 2. Create a service provider, say `TusServiceProvider.php` or you can also use existing service provider.
-```php
-<?php
+    ```php
+    <?php
 
-namespace App\Providers;
+    namespace App\Providers;
 
-use TusPhp\Tus\Server as TusServer;
-use Illuminate\Support\ServiceProvider;
+    use TusPhp\Tus\Server as TusServer;
+    use Illuminate\Support\ServiceProvider;
 
-class TusServiceProvider extends ServiceProvider
-{
-    // ...
-
-    /**
-     * Register the application services.
-     *
-     * @return void
-     */
-    public function register()
+    class TusServiceProvider extends ServiceProvider
     {
-        $this->app->singleton('tus-server', function ($app) {
-            $server = new TusServer('redis');
+        // ...
 
-            $server
-                ->setApiPath('/tus') // tus server endpoint
-                ->setUploadDir(storage_path('app/public/uploads')); // upload dir
+        /**
+         * Register the application services.
+         *
+         * @return void
+         */
+        public function register()
+        {
+            $this->app->singleton('tus-server', function ($app) {
+                $server = new TusServer('redis');
 
-            return $server;
-        });
+                $server
+                    ->setApiPath('/tus') // tus server endpoint
+                    ->setUploadDir(storage_path('app/public/uploads')); // upload dir
+
+                return $server;
+            });
+        }
+
+        // ...
     }
-
-    // ...
-}
-```
+    ```
 
 3. Add a route to serve the request.
-```php
-// routes/web.php
+    ```php
+    // routes/web.php
 
-Route::any('/tus/{any}', function () {
-    $response = app('tus-server')->serve();
+    Route::any('/tus/{any}', function () {
+        $response = app('tus-server')->serve();
 
-    return $response->send();
-})->where('any', '.*');
-```
+        return $response->send();
+    })->where('any', '.*');
+    ```
 
 4. For Laravel, open `VerifyCsrfToken.php` and exclude your tus server endpoint from Laravel’s CSRF validation.
-```php
-// ...
-
-class VerifyCsrfToken extends BaseVerifier
-{
+    ```php
     // ...
 
-    protected $except = [
-        '/tus',
-        '/tus/*',
-    ];
-}
-```
+    class VerifyCsrfToken extends BaseVerifier
+    {
+        // ...
+
+        protected $except = [
+            '/tus',
+            '/tus/*',
+        ];
+    }
+    ```
 
 You can now access tus server endpoints at `http://yourapp.dev/tus`
