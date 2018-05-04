@@ -44,7 +44,7 @@
     ```php
     // routes/web.php
 
-    Route::any('/tus/{any}', function () {
+    Route::any('/tus/{any?}', function () {
         $response = app('tus-server')->serve();
 
         return $response->send();
