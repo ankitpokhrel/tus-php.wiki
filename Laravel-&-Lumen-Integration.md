@@ -5,7 +5,8 @@
     $ composer require ankitpokhrel/tus-php:dev-master
     ```
 
-2. Create a service provider, say `TusServiceProvider.php` or you can also use existing service provider.
+2. Create a service provider, say `TusServiceProvider.php` or you can also use existing service provider. 
+    > If you create a new service provider, do not forget to add it to `config/app.php`.
     ```php
     <?php
 
@@ -66,4 +67,4 @@
     }
     ```
 
-You can now access tus server endpoints at `http://yourapp.dev/tus`
+    You can now access tus server endpoints at `http://yourapp.dev/tus`
