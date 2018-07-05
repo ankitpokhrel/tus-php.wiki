@@ -27,8 +27,8 @@
            $server = new TusServer('redis');
 
            $server
-               ->setApiPath('/tus')// tus server endpoint
-               ->setUploadDir(WWW_ROOT . 'uploads'); // upload dir
+               ->setApiPath('/tus')// tus server endpoint.
+               ->setUploadDir(WWW_ROOT . 'uploads'); // uploads dir, make sure it exists and is accessible.
 
            $response = $server->serve();
 
