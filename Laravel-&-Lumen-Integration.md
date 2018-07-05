@@ -30,8 +30,8 @@
                 $server = new TusServer('redis');
 
                 $server
-                    ->setApiPath('/tus') // tus server endpoint
-                    ->setUploadDir(storage_path('app/public/uploads')); // upload dir
+                    ->setApiPath('/tus') // tus server endpoint.
+                    ->setUploadDir(storage_path('app/public/uploads')); // uploads dir.
 
                 return $server;
             });
