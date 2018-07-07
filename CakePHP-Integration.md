@@ -44,4 +44,4 @@
    $routes->connect('/tus/*', ['controller' => 'Tus', 'action' => 'server']);
    ```
 
-   You can now access tus server endpoints at `http://yourapp.dev/tus`
+   You can now access tus server endpoints at `http://yourapp.dev/tus` or `http://yourapp.dev/tus/`.
