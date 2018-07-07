@@ -63,7 +63,7 @@
         // ...
 
         /**
-         * Create tus server. Route matches /tus/, /tus and /tus/* endpoints
+         * Create tus server. Route matches /tus/, /tus and /tus/* endpoints.
          *
          * @Route("/tus/", name="tus_post")
          * @Route("/tus/{token?}", name="tus", requirements={"token"=".+"})
