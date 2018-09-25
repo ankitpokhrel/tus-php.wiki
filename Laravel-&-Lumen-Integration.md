@@ -2,7 +2,7 @@
 
 1. Add `ankitpokhrel/tus-php` as your dependency.
     ```shell
-    $ composer require ankitpokhrel/tus-php:dev-master
+    $ composer require ankitpokhrel/tus-php
     ```
 
 2. Create a service provider, say `TusServiceProvider.php` or you can also use existing service provider. 
