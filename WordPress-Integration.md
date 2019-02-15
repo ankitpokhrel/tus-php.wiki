@@ -52,7 +52,7 @@ A good way to setup tus server in WordPress is to create a small plugin with all
 
    add_action( 'init', function () {
       add_rewrite_tag( '%tus%', '([^&]+)' );
-      add_rewrite_rule( ^wp-tus/([^/]*)/?', 'index.php?tus=$matches[1]', 'top' );
+      add_rewrite_rule( '^wp-tus/([^/]*)/?', 'index.php?tus=$matches[1]', 'top' );
    } );
    ```
 
