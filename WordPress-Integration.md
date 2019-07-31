@@ -82,6 +82,6 @@ A good way to setup tus server in WordPress is to create a small plugin with all
 
 9. Activate your plugin from WordPress admin panel.
 
-**IMPORTANT:** Do not forget to flush and regenerate the rewrite rules database after modifying rules. From WordPress Administration Screen, Select `Settings -> Permalinks` and just click Save Changes without any changes.
+**IMPORTANT:** Do not forget to flush and regenerate the rewrite rules database after modifying rules. From WordPress Administration Screen, Select `Settings -> Permalinks` and just click `Save Changes` button without changing anything.
 
 You can now access tus server endpoints at `http://yourapp.dev/wp-tus` or `http://yourapp.dev/wp-tus/`.
