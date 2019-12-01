@@ -1,8 +1,12 @@
 # Tus Server
 
 1. Add `ankitpokhrel/tus-php` as your dependency.
-    ```shell
+    ```bash
     $ composer require ankitpokhrel/tus-php
+
+    // For Symfony 5
+
+    $ composer require ankitpokhrel/tus-php:dev-symfony-5
     ```
 
 2. Create a service, say `TusService` in `src/Service`.
