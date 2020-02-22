@@ -60,9 +60,9 @@
     use App\Service\TusService;
     use Symfony\Component\HttpFoundation\Response;
     use Symfony\Component\Routing\Annotation\Route;
-    use Symfony\Bundle\FrameworkBundle\Controller\Controller;
+    use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
-    class TusController extends Controller
+    class TusController extends AbstractController
     {
         // ...
 
