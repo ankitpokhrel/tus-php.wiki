@@ -67,4 +67,6 @@
     }
     ```
 
+   > Note that disabling the CSRF validation is not recommended and you should use `X-CSRF-TOKEN` header in an ideal case. See [this](https://laravel.com/docs/7.x/csrf#csrf-x-csrf-token) and [#292](https://github.com/ankitpokhrel/tus-php/issues/292).
+
     You can now access tus server endpoints at `http://yourapp.dev/tus` or `http://yourapp.dev/tus/`.
