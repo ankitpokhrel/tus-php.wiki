@@ -12,7 +12,7 @@ $ composer require ankitpokhrel/tus-php:dev-symfony-5
 
 Now, you can either use Symfony's autowire feature to inject the TUS server directly to your controller or create a service to configure the TUS server.
 
-## With Autowiring
+### With Autowiring
 
 1. Update `config/services.yaml` file to register Tus services.
    ```yaml
@@ -75,7 +75,7 @@ Now, you can either use Symfony's autowire feature to inject the TUS server dire
     }
     ```
 
-## Without Autowiring
+### Without Autowiring
 1. Create a service, say `TusService` in `src/Service`.
     ```php
     <?php
