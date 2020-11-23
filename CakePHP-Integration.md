@@ -30,9 +30,7 @@
                ->setApiPath('/tus') // tus server endpoint.
                ->setUploadDir(WWW_ROOT . 'uploads'); // uploads dir, make sure it exists and is accessible.
 
-           $response = $server->serve();
-
-           return $response->send();
+           return $server->serve();
        }
    }
    ```
