@@ -66,9 +66,7 @@ Now, you can either use Symfony's autowire feature to inject the TUS server dire
          */
         public function server(TusServer $server)
         {
-            $response = $server->serve();
-
-            return $response->send();
+            return $server->serve();
         }
 
         // ...
@@ -145,9 +143,7 @@ Now, you can either use Symfony's autowire feature to inject the TUS server dire
          */
         public function server(TusService $tusService)
         {
-            $response = $tusService->getServer()->serve();
-
-            return $response->send();
+            return $tusService->getServer()->serve();
         }
 
         // ...
