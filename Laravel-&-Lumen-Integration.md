@@ -46,9 +46,7 @@
     // routes/web.php
 
     Route::any('/tus/{any?}', function () {
-        $response = app('tus-server')->serve();
-
-        return $response->send();
+        return app('tus-server')->serve();
     })->where('any', '.*');
     ```
 
